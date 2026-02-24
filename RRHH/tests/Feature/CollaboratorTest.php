@@ -46,5 +46,54 @@ class CollaboratorTest extends TestCase
             'email'           => 'futbolalucard@gmail.com'
         ]);
     }
+
+    public function test_a_user_can_update_a_collaborator(){
+        $role=Role::create(['name'=>'admin']);
+        $user=User::factory()->create();
+        $user->assignRole($role);
+
+        $this->actingAs($user);
+
+        $collaboratorData = [
+            'first_name'      => 'Carlos',
+            'last_name'       => 'Ospino',
+            'document_type'   => 'CC',
+            'document_number' => '1192904893',
+            'birth_date'      => '2001-01-29', // Formato estándar DB
+            'email'           => 'futbolalucard@gmail.com',
+            'phone_number'    => '3122305651',
+            'adress'          => 'calle-11#7-50',
+        ];
+
+        $collaborator=Collaborator::factory()->create();
+
+        $responseUpdt=$this->post("/collaborator/update/".$collaborator->id, $collaboratorData);
+
+        $responseUpdt->assertOk();
+
+        $this->assertDatabaseHas('collaborators', [
+            'id'=>$collaborator->id,
+            'document_number' => '1192904893',
+            'email'           => 'futbolalucard@gmail.com'
+        ]);
+    }
+
+    public function test_a_user_can_delete_a_collaborator(){
+        $role=Role::create(['name'=>'admin']);
+        $user=User::factory()->create();
+        $user->assignRole($role);
+
+        $this->actingAs($user);
+
+        $collaborator=Collaborator::factory()->create();
+
+        $responseDelete=$this->get("/collaborator/delete/".$collaborator->id);
+
+        $responseDelete->assertStatus(204);
+
+        $this->assertSoftDeleted('collaborators', [
+            'id'=>$collaborator->id,
+        ]);
+    }
 }
 
