@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Collaborator;
+use Illuminate\Support\Facades\Validator;
 
 class CollaboratorController extends Controller
 {
@@ -28,7 +29,20 @@ class CollaboratorController extends Controller
      */
     public function store(Request $request)
     {
-        Collaborator::create($request->all());
+        $validator=Validator::make($request->all(), [
+            'first_name'=>'required',
+            'last_name'=>'required',
+            'document_type'=>'required',
+            'document_number'=>'required|unique:collaborators,document_number',
+            'birth_date'=>'required',
+            'email'=>'required|email',
+            'phone_number'=>'required',
+            'adress'=>'required'
+        ]);
+        if($validator->fails()){
+            return redirect()->route('welcome');
+        }
+        Collaborator::create($validator->validated());
     }
 
     /**
@@ -52,6 +66,19 @@ class CollaboratorController extends Controller
      */
     public function update(Request $request, Collaborator $collaborator)
     {
+        $validator=Validator::make($request->all(), [
+            'first_name'=>'required',
+            'last_name'=>'required',
+            'document_type'=>'required',
+            'document_number'=>'required|unique:collaborators,document_number',
+            'birth_date'=>'required',
+            'email'=>'required|email',
+            'phone_number'=>'required',
+            'adress'=>'required'
+        ]);
+        if($validator->fails()){
+            return redirect()->route('welcome');
+        }
         $collaborator->update($request->all());
     }
 
