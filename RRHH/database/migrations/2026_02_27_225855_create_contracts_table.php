@@ -17,6 +17,7 @@ return new class extends Migration
             $table->enum('contract_type', ['fijo', 'indefinido', 'prestacion de servicios']);
             $table->date('start_date');
             $table->date('end_date')->nullable(true);
+            $table->string('position');
             $table->float('salary');
             $table->enum('status', ['activado', 'finalizado', 'terminacion anticipada']);
             $table->timestamps();
