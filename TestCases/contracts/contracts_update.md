@@ -1,0 +1,27 @@
+## Caso de prueba (con TDD): Actualización de contrato.
+
+- **ID del caso de prueba:** cp-contract-update-01.
+- **Modulo/caracteristica:** contratos-actualización de información.
+- **Descripción:** Esta prueba verifica que el sistema permita modificar los términos de un contrato laboral existente (como cargo, salario o tipo de contrato) asociado a un colaborador específico.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado.
+  - Colaborador existente en la base de datos.
+  - Contrato previamente creado y vinculado a dicho colaborador.
+  - Tener habilitada la ruta PUT/POST `/collaborators/{collaborator}/contracts/{contract}`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un colaborador y un contrato inicial mediante Factories.
+  - Enviar una petición de actualización con los nuevos datos (ej: cambio de posición y salario).
+  - Verificar que el código de estado sea 200 (OK) o 302 (Redirect exitoso).
+  - Consultar la base de datos para confirmar que los campos en la tabla `contracts` se han actualizado con los nuevos valores.
+- **Datos de entrada (Valores actualizados):**
+  - contract_type: prestacion de servicios
+  - start_date: 2024-01-01
+  - end_date: 2024-12-31
+  - position: Senior Developer
+  - salary: 5000.00
+  - status: activado
+- **Resultados esperados:** 
+  - El sistema modifica el registro del contrato existente sin alterar la vinculación con el colaborador original.
+- **Resultado real:**
+- **Estado:**

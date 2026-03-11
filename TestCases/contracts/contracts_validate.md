@@ -1,0 +1,25 @@
+## Caso de prueba (con TDD): Error al crear contrato para colaborador inexistente.
+
+- **ID del caso de prueba:** cp-contract-create-02.
+- **Modulo/caracteristica:** contratos-validación de integridad.
+- **Descripción:** Esta prueba verifica que el sistema proteja la integridad de los datos impidiendo la creación de contratos asociados a identificadores de colaboradores que no existen en el sistema.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado.
+  - No debe existir ningún colaborador con el ID "999" en la tabla `collaborators`.
+  - Tener habilitada la ruta POST `/collaborators/{id}/contracts`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Intentar enviar una petición POST a la ruta de contratos usando un ID de colaborador inexistente (ej: 999).
+  - Verificar que el código de estado de la respuesta sea 404 (Not Found).
+  - Confirmar en la base de datos que no se ha insertado ningún registro en la tabla `contracts`.
+- **Datos de entrada:**
+  - id_colaborador: 999
+  - contract_type: fijo
+  - start_date: 2023-01-01
+  - position: QA
+  - salary: 1000
+  - status: activado
+- **Resultados esperados:** 
+  - El sistema identifica que el colaborador no existe y devuelve un error 404, bloqueando la creación del contrato huérfano.
+- **Resultado real:**
+- **Estado:**

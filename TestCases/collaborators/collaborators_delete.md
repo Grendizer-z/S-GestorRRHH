@@ -1,0 +1,21 @@
+## Caso de prueba (con TDD): Eliminación de colaborador (Soft-delete).
+
+- **ID del caso de prueba:** cp-delete-01.
+- **Modulo/caracteristica:** colaboradores-eliminación de colaboradores.
+- **Descripción:** Esta prueba verifica que el sistema pueda eliminar a un colaborador de forma lógica (soft-delete), asegurando que el registro permanezca en la base de datos pero sea marcado como eliminado.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado.
+  - Colaborador existente en la tabla `collaborators`.
+  - Tener habilitada la ruta GET `/collaborator/delete/{id}`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un colaborador de prueba mediante el Factory.
+  - Realizar una petición GET a la ruta de eliminación con el ID del colaborador.
+  - Verificar que el código de estado sea 204 (No Content).
+  - Revisar mediante `assertSoftDeleted` que el registro tiene una fecha en la columna `deleted_at`.
+- **Datos de entrada:**
+  - id: {id_del_colaborador_creado}
+- **Resultados esperados:** 
+  - El sistema marca al colaborador como eliminado exitosamente, desapareciendo de los listados activos pero conservando su integridad referencial en la base de datos.
+- **Resultado real:**
+- **Estado:**

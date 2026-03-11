@@ -1,0 +1,21 @@
+## Caso de prueba (con TDD): Listado de colaboradores.
+
+- **ID del caso de prueba:** cp-read-01.
+- **Modulo/caracteristica:** colaboradores-obtener listado.
+- **Descripción:** Esta prueba verifica que el sistema sea capaz de recuperar y mostrar la lista de todos los colaboradores registrados en el sistema gestor de RRHH.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado.
+  - Al menos un colaborador creado previamente en la tabla `collaborators`.
+  - Tener habilitada la ruta GET `/collaborator`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario con rol de administrador.
+  - Crear un colaborador utilizando el Factory correspondiente.
+  - Realizar una petición GET a la ruta `/collaborator`.
+  - Verificar que el código de estado sea 200 (OK).
+  - Validar que el conteo de registros en la base de datos coincida con los elementos esperados.
+- **Datos de entrada:**
+  - Petición de tipo GET sin parámetros adicionales.
+- **Resultados esperados:** 
+  - El sistema devuelve una respuesta exitosa y permite visualizar la información de los colaboradores registrados.
+- **Resultado real:**
+- **Estado:**

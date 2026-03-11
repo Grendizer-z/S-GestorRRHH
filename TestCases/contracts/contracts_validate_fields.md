@@ -1,0 +1,26 @@
+## Caso de prueba (con TDD): Validación de campos (fechas y salario).
+
+- **ID del caso de prueba:** cp-contract-validation-01.
+- **Modulo/caracteristica:** contratos-validación de campos.
+- **Descripción:** Esta prueba verifica que el sistema valide correctamente los formatos de entrada, rechazando datos que no correspondan a fechas válidas o valores numéricos para el salario.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado.
+  - Colaborador existente en la base de datos.
+  - Tener habilitada la ruta POST `/collaborators/{id}/contracts`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un colaborador de prueba.
+  - Enviar una petición POST con datos inválidos (letras en campos de fecha y salario).
+  - Verificar que el código de estado sea 302 (Redirección por error de validación).
+  - Confirmar que la sesión contiene errores específicos para los campos `start_date`, `end_date` y `salary`.
+- **Datos de entrada (Datos Inválidos):**
+  - contract_type: fijo
+  - position: Developer
+  - status: activado
+  - start_date: no-es-fecha
+  - end_date: tampoco-fecha
+  - salary: letras
+- **Resultados esperados:** 
+  - El sistema detecta la inconsistencia de los datos, bloquea el registro en la base de datos y retorna los errores de validación correspondientes al usuario.
+- **Resultado real:**
+- **Estado:**
