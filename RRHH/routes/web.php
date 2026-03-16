@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CollaboratorController;
 use App\Http\Controllers\ContractController;
+use App\Http\Controllers\ContractExtensionsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,3 +14,4 @@ Route::post('/collaborator/create', [CollaboratorController::class, 'store'])->n
 Route::post('/collaborator/update/{collaborator}', [CollaboratorController::class, 'update'])->name('collaborator.update');
 Route::get('/collaborator/delete/{collaborator}', [CollaboratorController::class, 'destroy'])->name('collaborator.delete');
 Route::resource('collaborators.contracts', ContractController::class);
+Route::resource('contracts.extensions', ContractExtensionsController::class);

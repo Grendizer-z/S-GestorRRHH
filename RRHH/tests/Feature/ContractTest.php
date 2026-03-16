@@ -19,7 +19,7 @@ class ContractTest extends TestCase
     {
         //$this->withoutExceptionHandling();
         // 1. Precondiciones
-        Role::create(['name' => 'admin']);
+        //Role::create(['name' => 'admin']);
         $user = User::factory()->create()->assignRole('admin');
         $collaborator = Collaborator::factory()->create();
         
