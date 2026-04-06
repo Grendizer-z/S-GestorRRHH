@@ -1,0 +1,25 @@
+## Caso de prueba (con TDD): Restricción de prórroga en contratos no activos (finalizados).
+
+- **ID del caso de prueba:** cp-contract-extension-03.
+- **Modulo/caracteristica:** contratos-prórrogas-validación de estado.
+- **Descripción:** Esta prueba verifica que el sistema bloquee la creación de prórrogas cuando el contrato base ya se encuentra en estado 'finalizado', garantizando la integridad de los estados contractuales.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado con el rol `admin`.
+  - Contrato existente con el campo `status` marcado expresamente como `finalizado`.
+  - Tener habilitada la ruta POST `contracts.extensions.store`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un contrato de prueba cuyo estado inicial sea `finalizado`.
+  - Enviar una petición POST a la ruta de prórrogas con datos de extensión de tiempo.
+  - Verificar que el código de estado sea 302 (Redirección por error de negocio).
+  - Confirmar que la sesión contiene un mensaje de error bajo la clave `error`.
+  - Consultar la base de datos para asegurar que NO se creó ningún registro en la tabla `contract_extensions`.
+- **Datos de entrada:**
+  - status (contrato original): finalizado
+  - extension_type: tiempo
+  - new_end_date: 2024-06-30
+  - description: Intento de prórroga en contrato finalizado
+- **Resultados esperados:** 
+  - El sistema debe impedir el registro de la prórroga, retornar un mensaje de error al usuario y mantener la tabla `contract_extensions` sin cambios para este contrato.
+- **Resultado real:**
+- **Estado:**

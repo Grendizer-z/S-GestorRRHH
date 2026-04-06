@@ -1,0 +1,25 @@
+## Caso de prueba (con TDD): Creación exitosa de prórroga de contrato (Tipo Tiempo).
+
+- **ID del caso de prueba:** cp-contract-extension-01.
+- **Modulo/caracteristica:** contratos-prórrogas.
+- **Descripción:** Esta prueba verifica que un usuario con el rol de administrador pueda registrar exitosamente una prórroga de tipo "tiempo" para un contrato existente.
+- **Precondiciones:** 
+  - Usuario con rol `admin` registrado y autenticado.
+  - Colaborador existente en la base de datos.
+  - Contrato previo registrado (tipo 'fijo' o 'prestacion de servicios') vinculado al colaborador.
+  - Tener habilitada la ruta POST `/contracts/{contract}/extensions`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un colaborador y un contrato base con fecha de fin `2023-12-31`.
+  - Enviar una petición POST a la ruta de prórrogas con datos válidos para extensión de tiempo.
+  - Verificar que el código de estado sea 302 (Redirección tras creación exitosa).
+  - Confirmar que en la base de datos existe el registro en la tabla `contract_extensions` con la nueva fecha y descripción.
+- **Datos de entrada:**
+  - extension_type: tiempo
+  - new_end_date: 2024-06-30
+  - additional_value: null
+  - description: Prórroga de 6 meses por excelente desempeño
+- **Resultados esperados:** 
+  - El sistema registra la prórroga satisfactoriamente, vinculándola al contrato indicado y almacenando correctamente la nueva fecha de finalización.
+- **Resultado real:**
+- **Estado:** pasa

@@ -23,4 +23,4 @@
 - **Resultados esperados:** 
   - El sistema detecta la inconsistencia de los datos, bloquea el registro en la base de datos y retorna los errores de validación correspondientes al usuario.
 - **Resultado real:**
-- **Estado:**
+- **Estado:** pasa

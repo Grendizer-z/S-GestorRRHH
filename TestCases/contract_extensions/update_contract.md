@@ -1,0 +1,23 @@
+## Caso de prueba (con TDD): Actualización automática de fecha de fin del contrato.
+
+- **ID del caso de prueba:** cp-contract-extension-02.
+- **Modulo/caracteristica:** contratos-prórrogas-actualización de fecha.
+- **Descripción:** Esta prueba verifica que, al crear una prórroga de tipo "tiempo", el sistema actualice automáticamente el campo `end_date` del contrato original con la nueva fecha especificada.
+- **Precondiciones:** 
+  - Usuario administrador registrado y logueado con el rol `admin`.
+  - Contrato previo registrado con tipo 'fijo' y una fecha de finalización definida (2023-12-31).
+  - Tener habilitada la ruta POST `contracts.extensions.store`.
+- **Pasos para la ejecución:**
+  - Registrar y loguear al usuario administrador.
+  - Crear un contrato con una fecha de finalización inicial.
+  - Enviar una petición POST a la ruta de prórrogas con una nueva fecha de finalización (`new_end_date`).
+  - Verificar que el código de estado sea 302 (Redirección exitosa).
+  - Refrescar la instancia del contrato desde la base de datos y comparar su campo `end_date` con la nueva fecha enviada.
+- **Datos de entrada:**
+  - extension_type: tiempo
+  - new_end_date: 2024-06-30
+  - description: Extensión de prueba para validar actualización
+- **Resultados esperados:** 
+  - El sistema actualiza el registro del contrato original de forma que su fecha de finalización coincida exactamente con la nueva fecha de la prórroga (`2024-06-30`).
+- **Resultado real:**
+- **Estado:**
