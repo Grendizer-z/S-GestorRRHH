@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Contract extends Model
 {
@@ -27,5 +28,9 @@ class Contract extends Model
 
     public function contract_extensions(): HasMany{
         return $this->hasMany(ContractExtensions::class);
+    }
+
+    public function contract_termination(): HasOne{
+        return $this->hasOne(contract_termination::class);
     }
 }
